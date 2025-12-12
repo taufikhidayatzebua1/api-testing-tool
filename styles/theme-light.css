@@ -1,0 +1,81 @@
+/* ==================== LIGHT THEME ==================== */
+
+[data-theme="light"] {
+  /* Background colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  --bg-gradient: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+
+  /* Text colors */
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --text-light: #aaaaaa;
+  --text-on-gradient: #333333;
+
+  /* Border colors */
+  --border-color: #e0e0e0;
+  --border-color-dark: #d0d0d0;
+  --border-color-focus: #666666;
+
+  /* Card/Section backgrounds */
+  --card-bg: #ffffff;
+  --card-hover-bg: #f5f5f5;
+
+  /* Input/Form colors */
+  --input-bg: #ffffff;
+  --input-border: #e0e0e0;
+  --input-focus-border: #666666;
+  --input-focus-shadow: rgba(0, 0, 0, 0.05);
+
+  /* Button colors - NEUTRAL */
+  --btn-bg: #555555;
+  --btn-hover-bg: #444444;
+  --btn-text: #ffffff;
+  --btn-secondary-bg: #e0e0e0;
+  --btn-secondary-hover: #d0d0d0;
+  --btn-secondary-text: #555555;
+
+  /* Modal colors */
+  --modal-bg: #ffffff;
+  --modal-overlay: rgba(0, 0, 0, 0.6);
+  --modal-border: #f0f0f0;
+
+  /* Table colors */
+  --table-header-bg: #f8f9fa;
+  --table-border: #e0e0e0;
+  --table-row-hover: #f5f5f5;
+
+  /* Tab colors - NEUTRAL */
+  --tab-text: #666666;
+  --tab-text-hover: #333333;
+  --tab-text-active: #333333;
+  --tab-border-active: #555555;
+  --tab-bg-hover: #f5f5f5;
+
+  /* History/Saved items */
+  --history-item-bg: #f8f9fa;
+  --history-item-hover: #e9ecef;
+  --history-item-border: #555555;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+  /* Scrollbar */
+  --scrollbar-track: #f1f1f1;
+  --scrollbar-thumb: #888888;
+  --scrollbar-thumb-hover: #555555;
+
+  /* Editor LIGHT mode */
+  --editor-bg: #ffffff;
+  --editor-text: #333333;
+  --editor-line-numbers-bg: #f8f9fa;
+  --editor-line-numbers-text: #999999;
+  --editor-border: #e0e0e0;
+  --editor-scrollbar-track: #f1f1f1;
+  --editor-scrollbar-thumb: #cccccc;
+  --editor-placeholder: #999999;
+}

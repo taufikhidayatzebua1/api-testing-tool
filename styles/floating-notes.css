@@ -1,0 +1,509 @@
+/* ==================== FLOATING NOTES ==================== */
+
+/* Floating Notes Button */
+.floating-notes-btn {
+  position: fixed;
+  /* Position will be set by JavaScript */
+  width: 60px;
+  height: 60px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 50%;
+  cursor: move;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+  user-select: none;
+}
+
+.floating-notes-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.floating-notes-btn:active {
+  cursor: grabbing;
+}
+
+/* Notes Panel */
+.notes-panel {
+  position: fixed;
+  /* Position will be set by JavaScript based on button corner */
+  width: 350px;
+  max-height: 500px;
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  display: none;
+  flex-direction: column;
+  z-index: 998;
+  border: 2px solid var(--border-color);
+  overflow: hidden;
+}
+
+.notes-panel.active {
+  display: flex;
+  animation: slideUpFade 0.3s ease;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Notes Header */
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-secondary);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.notes-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notes-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.notes-action-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notes-action-btn:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Notes Body */
+.notes-body {
+  padding: var(--space-md);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.notes-textarea {
+  width: 100%;
+  min-height: 300px;
+  max-height: 400px;
+  padding: var(--space-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  resize: vertical;
+  outline: none;
+  transition: all var(--transition-normal);
+}
+
+.notes-textarea:focus {
+  border-color: var(--border-color-focus);
+  box-shadow: 0 0 0 3px var(--input-focus-shadow);
+}
+
+.notes-textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Notes Footer */
+.notes-footer {
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.notes-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.notes-status-icon {
+  font-size: 10px;
+}
+
+.notes-status.typing {
+  color: var(--info-color);
+}
+
+.notes-status.saving {
+  color: var(--warning-color);
+}
+
+.notes-status.saved {
+  color: var(--success-color);
+}
+
+.notes-char-count {
+  color: var(--text-light);
+}
+
+/* Notes Quick Actions */
+.notes-quick-actions {
+  display: flex;
+  gap: 5px;
+  padding: 0 var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.notes-quick-btn {
+  padding: 4px 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.notes-quick-btn:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--border-color-focus);
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+  .floating-notes-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+  .notes-panel {
+    width: calc(100vw - 40px);
+    max-width: 350px;
+    max-height: 60vh;
+  }
+
+  .notes-textarea {
+    min-height: 200px;
+    max-height: 300px;
+  }
+}
+
+/* Dragging State */
+.floating-notes-btn.dragging {
+  opacity: 0.7;
+  cursor: grabbing;
+}
+
+/* Copy from Response Helper */
+.copy-to-notes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-top: 5px;
+  transition: all var(--transition-fast);
+}
+
+.copy-to-notes-btn:hover {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-color: var(--btn-bg);
+}
+
+/* ==================== TOKEN EXTRACTION DIALOG ==================== */
+
+/* Dialog Overlay */
+.token-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Dialog Box */
+.token-dialog {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Dialog Header */
+.token-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.token-dialog-header h3 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.token-dialog-close {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  line-height: 1;
+}
+
+.token-dialog-close:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transform: rotate(90deg);
+}
+
+/* Dialog Body */
+.token-dialog-body {
+  padding: var(--space-lg);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.token-dialog-message {
+  margin: 0 0 var(--space-lg) 0;
+  padding: var(--space-md);
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--btn-bg);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.token-dialog-subtitle {
+  margin: 0 0 var(--space-md) 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Token List */
+.token-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Token Item */
+.token-item {
+  padding: var(--space-md);
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.token-item:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--btn-bg);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.token-item:active {
+  transform: translateX(2px);
+}
+
+.token-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+}
+
+.token-type {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 4px 10px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-radius: var(--radius-md);
+}
+
+.token-confidence {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.token-confidence.confidence-high {
+  background: #10b981;
+  color: white;
+}
+
+.token-confidence.confidence-medium {
+  background: #f59e0b;
+  color: white;
+}
+
+.token-confidence.confidence-low {
+  background: #6b7280;
+  color: white;
+}
+
+.token-path {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: "Courier New", monospace;
+  margin-bottom: var(--space-xs);
+  opacity: 0.8;
+}
+
+.token-value {
+  font-size: 13px;
+  font-family: "Courier New", monospace;
+  color: var(--text-primary);
+  word-break: break-all;
+  background: var(--editor-bg);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+/* Dialog Footer */
+.token-dialog-footer {
+  padding: var(--space-lg);
+  border-top: 2px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.token-dialog-btn {
+  padding: 10px 24px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--transition-normal);
+}
+
+.token-dialog-btn:hover {
+  background: var(--btn-hover-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .token-dialog {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .token-dialog-header {
+    padding: var(--space-md);
+  }
+
+  .token-dialog-body {
+    padding: var(--space-md);
+  }
+
+  .token-dialog-footer {
+    padding: var(--space-md);
+  }
+
+  .token-item {
+    padding: var(--space-sm);
+  }
+
+  .token-value {
+    font-size: 11px;
+  }
+}

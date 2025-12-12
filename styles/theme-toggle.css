@@ -1,0 +1,77 @@
+/* ==================== THEME SWITCHER COMPONENT ==================== */
+
+/* Theme Toggle Button in Header */
+.theme-toggle {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  border-radius: 15px;
+  cursor: pointer;
+  border: 2px solid var(--border-color);
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+}
+
+/* Light mode toggle background */
+[data-theme="light"] .theme-toggle {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+}
+
+/* Dark mode toggle background */
+[data-theme="dark"] .theme-toggle {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+.theme-toggle:hover {
+  border-color: var(--text-secondary);
+}
+
+.theme-toggle-slider {
+  width: 22px;
+  height: 22px;
+  background: var(--card-bg);
+  border-radius: 50%;
+  transition: transform var(--transition-normal),
+    background var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .theme-toggle-slider {
+  transform: translateX(30px);
+}
+
+.theme-icon {
+  font-size: 14px;
+}
+
+/* Light mode icon */
+[data-theme="light"] .theme-icon {
+  color: #ffa500;
+}
+
+/* Dark mode icon */
+[data-theme="dark"] .theme-icon {
+  color: #4169e1;
+}
+
+/* Theme Toggle in Action Buttons */
+.request-actions .theme-toggle {
+  width: 50px;
+  height: 28px;
+}
+
+.request-actions .theme-toggle-slider {
+  width: 20px;
+  height: 20px;
+}
+
+[data-theme="dark"] .request-actions .theme-toggle-slider {
+  transform: translateX(22px);
+}

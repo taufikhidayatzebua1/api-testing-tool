@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Testing Tool</title>
+
+    <!-- CSS Files - Load in specific order -->
+    <link rel="stylesheet" href="styles/variables.css" />
+    <link rel="stylesheet" href="styles/theme-light.css" />
+    <link rel="stylesheet" href="styles/theme-dark.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/editor.css" />
+    <link rel="stylesheet" href="styles/modals.css" />
+    <link rel="stylesheet" href="styles/theme-toggle.css" />
+    <link rel="stylesheet" href="styles/floating-notes.css" />
+    <link rel="stylesheet" href="styles/responsive.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Easily Testing Tool</h1>
+        <p>Created by Taufik Hidayat Zebua</p>
+      </header>
+
+      <div class="main-content">
+        <!-- Proxy Mode Settings -->
+        <div class="proxy-settings">
+          <div class="proxy-toggle-section">
+            <label class="proxy-switch">
+              <input type="checkbox" id="proxyModeToggle" />
+              <span class="proxy-slider"></span>
+            </label>
+            <div>
+              <!-- Current Mode Indicator -->
+              <div
+                id="currentModeIndicator"
+                class="mode-indicator browser-mode"
+              >
+                <span class="mode-icon">🌐</span>
+                <span class="mode-text">Browser Mode</span>
+                <span class="mode-description">CORS Protected</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="proxyServerStatus" class="proxy-status offline">
+            <span class="status-dot"></span>Checking...
+          </div>
+
+          <div class="proxy-actions">
+            <button id="checkProxyBtn" class="proxy-btn">🔄 Check</button>
+            <button
+              id="proxySettingsBtn"
+              class="proxy-btn"
+              title="Configure proxy settings"
+            >
+              ⚙️ Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- Request Section -->
+        <div class="request-section">
+          <div class="request-header">
+            <h2>Request</h2>
+            <div class="request-actions">
+              <!-- Theme Toggle -->
+              <div
+                id="themeToggle"
+                class="theme-toggle"
+                title="Toggle Light/Dark Mode"
+              >
+                <div class="theme-toggle-slider">
+                  <span class="theme-icon">☀️</span>
+                </div>
+              </div>
+              <button
+                id="saveRequestBtn"
+                class="action-btn-header"
+                title="Save current request"
+              >
+                💾 Save Request
+              </button>
+              <button
+                id="loadRequestBtn"
+                class="action-btn-header"
+                title="Load saved request"
+              >
+                📂 Load Request
+              </button>
+            </div>
+          </div>
+
+          <div class="request-url">
+            <select id="method" class="method-select">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+              <option value="PATCH">PATCH</option>
+              <option value="DELETE">DELETE</option>
+              <option value="HEAD">HEAD</option>
+              <option value="OPTIONS">OPTIONS</option>
+            </select>
+            <input
+              type="text"
+              id="url"
+              class="url-input"
+              placeholder="Enter request URL (e.g., https://api.example.com/users)"
+              value="http://localhost:8000/api/v1/"
+            />
+            <button id="sendBtn" class="send-btn">Send</button>
+          </div>
+
+          <!-- Tabs for Request Configuration -->
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="params">Params</button>
+            <button class="tab-btn" data-tab="headers">Headers</button>
+            <button class="tab-btn" data-tab="body">Body</button>
+            <button class="tab-btn" data-tab="auth">Authorization</button>
+          </div>
+
+          <!-- Params Tab -->
+          <div class="tab-content active" id="params-tab">
+            <div class="params-container">
+              <table class="params-table">
+                <thead>
+                  <tr>
+                    <th width="40px">
+                      <input type="checkbox" id="checkAllParams" />
+                    </th>
+                    <th>Key</th>
+                    <th>Value</th>
+                    <th width="60px">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="paramsBody">
+                  <tr>
+                    <td>
+                      <input type="checkbox" class="param-check" checked />
+                    </td>
+                    <td>
+                      <input type="text" class="param-key" placeholder="key" />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        class="param-value"
+                        placeholder="value"
+                      />
+                    </td>
+                    <td><button class="delete-btn">✕</button></td>
+                  </tr>
+                </tbody>
+              </table>
+              <button class="add-btn" id="addParamBtn">+ Add Parameter</button>
+            </div>
+          </div>
+
+          <!-- Headers Tab -->
+          <div class="tab-content" id="headers-tab">
+            <div class="headers-container">
+              <table class="params-table">
+                <thead>
+                  <tr>
+                    <th width="40px">
+                      <input type="checkbox" id="checkAllHeaders" />
+                    </th>
+                    <th>Key</th>
+                    <th>Value</th>
+                    <th width="60px">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="headersBody">
+                  <tr>
+                    <td>
+                      <input type="checkbox" class="header-check" checked />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        class="header-key"
+                        placeholder="Content-Type"
+                        value="Content-Type"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        class="header-value"
+                        placeholder="application/json"
+                        value="application/json"
+                      />
+                    </td>
+                    <td><button class="delete-btn">✕</button></td>
+                  </tr>
+                </tbody>
+              </table>
+              <button class="add-btn" id="addHeaderBtn">+ Add Header</button>
+            </div>
+          </div>
+
+          <!-- Body Tab -->
+          <div class="tab-content" id="body-tab">
+            <div class="body-type-selector">
+              <label>
+                <input type="radio" name="bodyType" value="none" checked /> None
+              </label>
+              <label>
+                <input type="radio" name="bodyType" value="json" /> JSON
+              </label>
+              <label>
+                <input type="radio" name="bodyType" value="text" /> Text
+              </label>
+              <label>
+                <input type="radio" name="bodyType" value="form" /> Form Data
+              </label>
+            </div>
+            <div class="body-actions">
+              <button
+                id="formatJsonBtn"
+                class="format-btn"
+                title="Format JSON (Ctrl+Shift+F)"
+              >
+                ✨ Format
+              </button>
+              <button id="minifyJsonBtn" class="format-btn" title="Minify JSON">
+                🗜️ Minify
+              </button>
+              <button id="clearBodyBtn" class="format-btn" title="Clear">
+                🗑️ Clear
+              </button>
+            </div>
+            <div id="bodyContent">
+              <div class="editor-container">
+                <div id="lineNumbers" class="line-numbers"></div>
+                <textarea
+                  id="bodyJson"
+                  class="body-textarea"
+                  placeholder='{"key": "value"}'
+                  spellcheck="false"
+                ></textarea>
+              </div>
+              <div id="formDataContainer" style="display: none">
+                <table class="params-table">
+                  <thead>
+                    <tr>
+                      <th width="40px">
+                        <input type="checkbox" id="checkAllFormData" />
+                      </th>
+                      <th>Key</th>
+                      <th>Value</th>
+                      <th width="60px">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="formDataBody">
+                    <tr>
+                      <td>
+                        <input type="checkbox" class="formdata-check" checked />
+                      </td>
+                      <td>
+                        <input
+                          type="text"
+                          class="formdata-key"
+                          placeholder="key"
+                        />
+                      </td>
+                      <td>
+                        <input
+                          type="text"
+                          class="formdata-value"
+                          placeholder="value"
+                        />
+                      </td>
+                      <td><button class="delete-btn">✕</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <button class="add-btn" id="addFormDataBtn">+ Add Field</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Authorization Tab -->
+          <div class="tab-content" id="auth-tab">
+            <div class="auth-type-selector">
+              <label>
+                <input type="radio" name="authType" value="none" checked /> No
+                Auth
+              </label>
+              <label>
+                <input type="radio" name="authType" value="bearer" /> Bearer
+                Token
+              </label>
+              <label>
+                <input type="radio" name="authType" value="basic" /> Basic Auth
+              </label>
+              <label>
+                <input type="radio" name="authType" value="apikey" /> API Key
+              </label>
+            </div>
+            <div id="authContent">
+              <div id="bearerAuth" class="auth-section" style="display: none">
+                <label>Token:</label>
+                <input
+                  type="text"
+                  id="bearerToken"
+                  placeholder="Enter bearer token"
+                />
+              </div>
+              <div id="basicAuth" class="auth-section" style="display: none">
+                <label>Username:</label>
+                <input
+                  type="text"
+                  id="basicUsername"
+                  placeholder="Enter username"
+                />
+                <label>Password:</label>
+                <input
+                  type="password"
+                  id="basicPassword"
+                  placeholder="Enter password"
+                />
+              </div>
+              <div id="apiKeyAuth" class="auth-section" style="display: none">
+                <label>Key:</label>
+                <input
+                  type="text"
+                  id="apiKeyName"
+                  placeholder="Enter key name (e.g., X-API-Key)"
+                />
+                <label>Value:</label>
+                <input
+                  type="text"
+                  id="apiKeyValue"
+                  placeholder="Enter API key"
+                />
+                <label>Add to:</label>
+                <select id="apiKeyLocation">
+                  <option value="header">Header</option>
+                  <option value="query">Query Params</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Response Section -->
+        <div class="response-section">
+          <div class="response-header">
+            <h2>Response</h2>
+            <div class="response-info" id="responseInfo"></div>
+          </div>
+
+          <div class="response-tabs">
+            <button class="response-tab-btn active" data-tab="response-body">
+              Body
+            </button>
+            <button class="response-tab-btn" data-tab="response-headers">
+              Headers
+            </button>
+            <button class="response-tab-btn" data-tab="response-cookies">
+              Cookies
+            </button>
+          </div>
+
+          <div class="response-content">
+            <div class="response-tab-content active" id="response-body">
+              <div class="response-actions">
+                <select id="responseFormat">
+                  <option value="pretty">Pretty</option>
+                  <option value="raw">Raw</option>
+                </select>
+                <button id="copyResponseBtn" class="action-btn">📋 Copy</button>
+                <button
+                  id="toggleViewBodyBtn"
+                  class="toggle-view-btn"
+                  style="display: none"
+                >
+                  <span class="expand-icon">⬇️</span>
+                  <span class="expand-text">Expand</span>
+                </button>
+              </div>
+              <div
+                class="response-display-container collapsed"
+                id="responseBodyContainer"
+              >
+                <pre id="responseBody" class="response-display">
+No response yet. Click "Send" to make a request.</pre
+                >
+              </div>
+            </div>
+            <div class="response-tab-content" id="response-headers">
+              <div
+                class="response-display-container collapsed"
+                id="responseHeadersContainer"
+              >
+                <pre id="responseHeaders" class="response-display">
+No headers yet.</pre
+                >
+              </div>
+            </div>
+            <div class="response-tab-content" id="response-cookies">
+              <div
+                class="response-display-container collapsed"
+                id="responseCookiesContainer"
+              >
+                <pre id="responseCookies" class="response-display">
+No cookies yet.</pre
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Section - Split View -->
+        <div class="history-section">
+          <div class="history-header">
+            <h3>📜 Request History</h3>
+            <button id="clearHistoryBtn" class="clear-history-btn">
+              🗑️ Clear History
+            </button>
+          </div>
+
+          <div class="history-split-view">
+            <!-- Left: History List (Master) -->
+            <div class="history-master">
+              <div class="history-master-header">
+                <span class="history-count">0 requests</span>
+                <input
+                  type="text"
+                  id="historySearch"
+                  class="history-search"
+                  placeholder="🔍 Search history..."
+                />
+              </div>
+              <div id="historyList" class="history-list"></div>
+            </div>
+
+            <!-- Right: Request Detail (Detail) -->
+            <div class="history-detail">
+              <div class="history-detail-empty" id="historyDetailEmpty">
+                <div class="empty-detail-icon">📋</div>
+                <p>Select a request to view details</p>
+              </div>
+
+              <div
+                class="history-detail-content"
+                id="historyDetailContent"
+                style="display: none"
+              >
+                <!-- Detail Header -->
+                <div class="history-detail-header">
+                  <div class="detail-title">
+                    <span class="detail-method" id="detailMethod">GET</span>
+                    <span class="detail-url" id="detailUrl">/api/endpoint</span>
+                  </div>
+                  <div class="detail-actions">
+                    <button
+                      class="detail-action-btn"
+                      id="detailReloadBtn"
+                      title="Load to editor"
+                    >
+                      ↻ Load
+                    </button>
+                    <button
+                      class="detail-action-btn"
+                      id="detailDeleteBtn"
+                      title="Delete from history"
+                    >
+                      🗑️ Delete
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Detail Tabs -->
+                <div class="history-detail-tabs">
+                  <button class="history-tab active" data-tab="request">
+                    📤 Request
+                  </button>
+                  <button class="history-tab" data-tab="response">
+                    📥 Response
+                  </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="history-tab-content">
+                  <!-- Request Tab -->
+                  <div class="history-tab-pane active" id="requestTabPane">
+                    <div class="detail-section">
+                      <h4>🔗 URL</h4>
+                      <div class="detail-value" id="detailRequestUrl"></div>
+                    </div>
+
+                    <div class="detail-section">
+                      <h4>📋 Headers</h4>
+                      <div class="detail-table-wrapper">
+                        <table class="detail-table" id="detailRequestHeaders">
+                          <thead>
+                            <tr>
+                              <th>Key</th>
+                              <th>Value</th>
+                            </tr>
+                          </thead>
+                          <tbody></tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div
+                      class="detail-section"
+                      id="detailBodySection"
+                      style="display: none"
+                    >
+                      <h4>📦 Body</h4>
+                      <pre class="detail-code" id="detailRequestBody"></pre>
+                    </div>
+
+                    <div class="detail-section">
+                      <h4>🔐 Authentication</h4>
+                      <div class="detail-value" id="detailAuth">None</div>
+                    </div>
+                  </div>
+
+                  <!-- Response Tab -->
+                  <div class="history-tab-pane" id="responseTabPane">
+                    <div class="detail-section">
+                      <h4>📊 Status</h4>
+                      <div class="detail-status">
+                        <span class="status-code" id="detailStatusCode"
+                          >200</span
+                        >
+                        <span class="status-text" id="detailStatusText"
+                          >OK</span
+                        >
+                        <span class="status-time" id="detailResponseTime"
+                          >123ms</span
+                        >
+                      </div>
+                    </div>
+
+                    <div class="detail-section">
+                      <h4>📋 Response Headers</h4>
+                      <div class="detail-table-wrapper">
+                        <table class="detail-table" id="detailResponseHeaders">
+                          <thead>
+                            <tr>
+                              <th>Key</th>
+                              <th>Value</th>
+                            </tr>
+                          </thead>
+                          <tbody></tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="detail-section">
+                      <h4>📦 Response Body</h4>
+                      <pre class="detail-code" id="detailResponseBody"></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Request Modal -->
+    <div id="saveModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>💾 Save Request</h3>
+          <span class="close-modal" id="closeSaveModal">&times;</span>
+        </div>
+        <div class="modal-body">
+          <label for="requestName">Request Name:</label>
+          <input
+            type="text"
+            id="requestName"
+            placeholder="e.g., Get User Data"
+          />
+          <label for="requestDescription">Description (optional):</label>
+          <textarea
+            id="requestDescription"
+            placeholder="Describe this request..."
+            rows="3"
+          ></textarea>
+          <label for="requestFolder">Folder/Collection:</label>
+          <input
+            type="text"
+            id="requestFolder"
+            placeholder="e.g., User API"
+            list="folderList"
+          />
+          <datalist id="folderList"></datalist>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelSaveBtn" class="modal-btn modal-btn-cancel">
+            Cancel
+          </button>
+          <button id="confirmSaveBtn" class="modal-btn modal-btn-save">
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load Request Modal -->
+    <div id="loadModal" class="modal">
+      <div class="modal-content modal-content-large">
+        <div class="modal-header">
+          <h3>📂 Load Saved Request</h3>
+          <span class="close-modal" id="closeLoadModal">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchSavedRequests"
+              placeholder="🔍 Search requests..."
+            />
+          </div>
+          <div class="folder-filter">
+            <button class="filter-btn active" data-folder="all">All</button>
+          </div>
+          <div id="savedRequestsList" class="saved-requests-list">
+            <p class="empty-state">
+              No saved requests yet. Save your first request!
+            </p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="closeLoadBtn" class="modal-btn modal-btn-cancel">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Notes Button -->
+    <button
+      id="floatingNotesBtn"
+      class="floating-notes-btn"
+      title="Notes (Drag to move)"
+    >
+      📝
+    </button>
+
+    <!-- Notes Panel -->
+    <div id="notesPanel" class="notes-panel">
+      <div class="notes-header">
+        <h3>📝 Notes</h3>
+        <div class="notes-actions">
+          <button id="clearNotesBtn" class="notes-action-btn" title="Clear all">
+            🗑️
+          </button>
+          <button
+            id="copyNotesBtn"
+            class="notes-action-btn"
+            title="Copy to clipboard"
+          >
+            📋
+          </button>
+          <button
+            id="downloadNotesBtn"
+            class="notes-action-btn"
+            title="Download as file"
+          >
+            💾
+          </button>
+        </div>
+      </div>
+      <div class="notes-body">
+        <div class="notes-quick-actions">
+          <button class="notes-quick-btn" onclick="quickExtractToken()">
+            🔑 Extract Token
+          </button>
+        </div>
+        <textarea
+          id="notesTextarea"
+          class="notes-textarea"
+          placeholder="Write your notes here...&#10;&#10;Example:&#10;- Save tokens from API responses&#10;- Store API endpoints&#10;- Keep track of test data&#10;&#10;Notes auto-save as you type!"
+        ></textarea>
+      </div>
+      <div class="notes-footer">
+        <div id="notesStatus" class="notes-status saved">
+          <span class="notes-status-icon">✓</span>
+          <span>Saved</span>
+        </div>
+        <div id="notesCharCount" class="notes-char-count">0 characters</div>
+      </div>
+    </div>
+
+    <!-- Load Scripts in Order -->
+    <script src="scripts/theme-switcher.js"></script>
+    <script src="scripts/database.js"></script>
+    <script src="scripts/proxy-mode.js"></script>
+    <script src="scripts/tabs.js"></script>
+    <script src="scripts/tables.js"></script>
+    <script src="scripts/body-editor.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/api-request.js"></script>
+    <script src="scripts/history.js"></script>
+    <script src="scripts/save-load.js"></script>
+    <script src="scripts/floating-notes.js"></script>
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+/* ==================== CSS VARIABLES ==================== */
+/* Base variables yang akan di-override oleh theme */
+
+:root {
+  /* Colors - akan di-override oleh theme */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+
+  --border-color: #e0e0e0;
+  --border-color-focus: #666666;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+  /* Brand colors - NEUTRAL */
+  --primary-color: #555555;
+  --primary-dark: #444444;
+  --gradient: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+
+  /* Status colors */
+  --success-color: #27ae60;
+  --error-color: #e74c3c;
+  --warning-color: #f39c12;
+  --info-color: #3498db;
+
+  /* Method colors */
+  --method-get: #27ae60;
+  --method-post: #f39c12;
+  --method-put: #3498db;
+  --method-patch: #9b59b6;
+  --method-delete: #e74c3c;
+
+  /* Editor colors (untuk code editor) */
+  --editor-bg: #282c34;
+  --editor-text: #abb2bf;
+  --editor-line-numbers-bg: #21252b;
+  --editor-line-numbers-text: #636d83;
+  --editor-border: #181a1f;
+  --editor-scrollbar-track: #21252b;
+  --editor-scrollbar-thumb: #3e4451;
+  --editor-placeholder: #5c6370;
+
+  /* Spacing */
+  --space-xs: 5px;
+  --space-sm: 10px;
+  --space-md: 15px;
+  --space-lg: 20px;
+  --space-xl: 25px;
+  --space-xxl: 30px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-round: 20px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* Z-index */
+  --z-dropdown: 100;
+  --z-modal: 1000;
+  --z-tooltip: 2000;
+}

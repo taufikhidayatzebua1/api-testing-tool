@@ -1,0 +1,73 @@
+/* ==================== CODE EDITOR STYLES ==================== */
+
+.editor-container {
+  display: none;
+  position: relative;
+  border: 2px solid var(--editor-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--editor-bg);
+}
+
+.line-numbers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: var(--space-md) var(--space-sm);
+  background: var(--editor-line-numbers-bg);
+  color: var(--editor-line-numbers-text);
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+  border-right: 1px solid var(--editor-border);
+  min-width: 45px;
+  max-height: 100%;
+}
+
+.line-numbers div {
+  line-height: 1.6;
+}
+
+.body-textarea {
+  width: 100%;
+  min-height: 300px;
+  max-height: 500px;
+  padding: var(--space-md) var(--space-md) var(--space-md) 60px;
+  border: none;
+  background: var(--editor-bg);
+  color: var(--editor-text);
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  overflow-y: auto;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.body-textarea::placeholder {
+  color: var(--editor-placeholder);
+}
+
+.body-textarea::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.body-textarea::-webkit-scrollbar-track {
+  background: var(--editor-scrollbar-track);
+}
+
+.body-textarea::-webkit-scrollbar-thumb {
+  background: var(--editor-scrollbar-thumb);
+  border-radius: var(--radius-md);
+}
+
+.body-textarea::-webkit-scrollbar-thumb:hover {
+  background: #4b5263;
+}

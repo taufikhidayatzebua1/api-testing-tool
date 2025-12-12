@@ -1,0 +1,129 @@
+/* ==================== SCROLLBAR STYLING ==================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  .mode-indicator {
+    font-size: 11px;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .mode-icon {
+    font-size: 14px;
+  }
+
+  .mode-description {
+    display: none;
+  }
+
+  .proxy-settings {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
+  .proxy-toggle-section {
+    justify-content: space-between;
+  }
+
+  .proxy-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .proxy-btn {
+    flex: 1;
+  }
+
+  #proxyUrlDisplay {
+    font-size: 11px;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .request-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .request-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .action-btn-header {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .request-url {
+    flex-direction: column;
+  }
+
+  .method-select,
+  .send-btn {
+    width: 100%;
+  }
+
+  .body-type-selector,
+  .auth-type-selector {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .body-actions {
+    flex-wrap: wrap;
+  }
+
+  .response-info {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .modal-content {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .modal-content-large {
+    max-width: 95%;
+  }
+
+  .saved-request-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .saved-request-actions {
+    width: 100%;
+  }
+
+  .load-btn,
+  .delete-saved-btn {
+    flex: 1;
+  }
+}
